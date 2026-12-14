@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070a09" />
+  <meta name="description" content="DEAD AIR / 死寂频段 —— 一部发生在风雪中继站的 analog 3D horror." />
+  <title>DEAD AIR / 死寂频段</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070a09'/%3E%3Cpath d='M14 46 32 14l18 32' fill='none' stroke='%23c9a56a' stroke-width='2'/%3E%3Ccircle cx='32' cy='38' r='3' fill='%238e2f27'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-CF-8fv5e.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BaXA8ZRI.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="3D 恐怖场景"></canvas>
+
+    <div id="loading-screen" class="screen visible">
+      <div class="loading-inner">
+        <div class="loading-mark">KR<span>·</span>74</div>
+        <div class="loading-copy">
+          <p>KESTREL RIDGE RELAY STATION</p>
+          <div class="loading-bar"><i id="loading-progress"></i></div>
+          <p id="loading-label">建立接收链路</p>
+        </div>
+        <p class="loading-coord">62°18′N&nbsp;&nbsp;34°07′E&nbsp;&nbsp;—&nbsp;&nbsp;03:17</p>
+      </div>
+    </div>
+
+    <div id="hud" aria-live="polite">
+      <div class="hud-corners" aria-hidden="true">
+        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+      </div>
+
+      <header class="hud-top">
+        <div class="hud-feed">
+          <span class="rec-dot"></span>
+          <span>REC</span>
+          <span class="hud-divider">/</span>
+          <span>KR-74</span>
+        </div>
+        <div class="hud-time" id="hud-time">03:17:00</div>
+      </header>
+
+      <section id="objective-panel">
+        <p class="objective-label">CURRENT ORDER <span>当前任务</span></p>
+        <h2 id="objective-title">前往中继站</h2>
+        <p id="objective-detail">沿着红色引导灯，找到入口。</p>
+      </section>
+
+      <div id="reticle" aria-hidden="true"><i></i></div>
+
+      <div id="crosshair-hint" aria-hidden="true"></div>
+
+      <div id="interaction-prompt" class="hidden">
+        <span class="keycap">E</span>
+        <div class="interaction-copy">
+          <span id="interaction-label">打开舱门</span>
+          <div class="hold-track"><i id="hold-fill"></i></div>
+        </div>
+      </div>
+
+      <div id="subtitle-wrap">
+        <p id="subtitle"></p>
+        <span id="speaker"></span>
+      </div>
+
+      <div id="status-row">
+        <span id="flashlight-state">LAMP · ON</span>
+        <span id="area-name">EXTERIOR / 冰原</span>
+        <span id="signal-bars"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+
+      <div id="tuning-panel" class="hidden">
+        <div class="tuning-head"><span>EMERGENCY BAND</span><span id="tuning-freq">74.13</span><span>MHz</span></div>
+        <canvas id="tuning-scope" width="560" height="84"></canvas>
+        <div class="tuning-foot"><span>HOLD TO SCAN</span><span id="tuning-progress">00%</span></div>
+      </div>
+
+      <div id="vignette" aria-hidden="true"></div>
+    </div>
+
+    <section id="title-screen" class="screen">
+      <div class="title-grain" aria-hidden="true"></div>
+      <header class="title-top">
+        <div class="title-brand">
+          <span class="brand-mark">KR<span>·</span>74</span>
+          <span class="brand-rule"></span>
+          <span class="brand-text">KESTREL RIDGE<br>RELAY STATION</span>
+        </div>
+        <div class="title-top-meta">
+          <span>62°18′N / 34°07′E</span>
+          <span>WINTER · 1989</span>
+        </div>
+      </header>
+
+      <div class="title-main">
+        <p class="eyebrow">AN ANALOG TRANSMISSION IN THREE PARTS</p>
+        <h1 class="title-logo" aria-label="Dead Air">
+          <span>DEAD</span>
+          <span class="logo-outline">AIR</span>
+        </h1>
+        <div class="title-chinese">
+          <span class="cn-rule"></span>
+          <p>死寂频段</p>
+        </div>
+        <p class="title-tagline">暴雪封山前的最后一班岗。<br>不要回应那个声音。</p>
+
+        <div class="title-actions">
+          <button id="start-button" class="primary-button" type="button">
+            <span class="button-index">01</span>
+            <span class="button-label">进入中继站</span>
+            <span class="button-arrow">↗</span>
+          </button>
+          <p class="headphone-note"><span class="mini-dot"></span> 建议佩戴耳机 · 本作包含闪光与突发音效</p>
+        </div>
+      </div>
+
+      <aside class="title-side" aria-hidden="true">
+        <div class="side-frequency">
+          <span>EMERGENCY BAND</span>
+          <strong>74.13</strong>
+          <span>MHz</span>
+        </div>
+        <div class="side-wave">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="side-status">
+          <span class="rec-dot"></span>
+          <span>NO CARRIER</span>
+        </div>
+      </aside>
+
+      <footer class="title-bottom">
+        <div class="controls-list">
+          <span><b>WASD</b> 移动</span>
+          <span><b>MOUSE</b> 观察</span>
+          <span><b>E</b> 交互</span>
+          <span><b>SHIFT</b> 奔跑</span>
+          <span><b>F</b> 手电</span>
+          <span><b>ESC</b> 暂停</span>
+        </div>
+        <div class="title-warning">
+          <span>CHANNEL 03</span>
+          <span class="warning-line"></span>
+          <span>LAST TRANSMISSION 03:17</span>
+        </div>
+      </footer>
+    </section>
+
+    <section id="pause-screen" class="screen">
+      <div class="pause-inner">
+        <p class="eyebrow">TRANSMISSION INTERRUPTED</p>
+        <h2>暂停接收</h2>
+        <div class="pause-actions">
+          <button id="resume-button" class="primary-button" type="button"><span class="button-index">01</span><span class="button-label">继续</span><span class="button-arrow">↗</span></button>
+          <button id="restart-button" class="text-button" type="button">重新开始</button>
+          <button id="quit-button" class="text-button" type="button">返回标题</button>
+        </div>
+        <div class="pause-settings">
+          <button id="mute-button" class="toggle-button" type="button" aria-pressed="false"><span>SOUND</span><b>开启</b></button>
+          <button id="quality-button" class="toggle-button" type="button"><span>QUALITY</span><b>高</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="document-screen" class="screen">
+      <div class="document-wrap">
+        <article class="document-paper">
+          <header>
+            <span id="document-kicker">INTERNAL MEMO / 内部备忘</span>
+            <span id="document-index">— 03 —</span>
+          </header>
+          <h2 id="document-title">值班记录</h2>
+          <div id="document-body"></div>
+          <footer>
+            <span>KESTREL RIDGE RELAY STATION</span>
+            <span>DO NOT BROADCAST</span>
+          </footer>
+        </article>
+        <button id="close-document" class="text-button" type="button">合上 [E]</button>
+      </div>
+    </section>
+
+    <section id="death-screen" class="screen">
+      <div class="death-static" aria-hidden="true"></div>
+      <div class="death-inner">
+        <p class="eyebrow">CARRIER FAILURE / 03:17:44</p>
+        <h2 class="death-title">SIGNAL<br><i>LOST</i></h2>
+        <p class="death-copy">传输中断。<br>它把你的声音也一并收走了。</p>
+        <div class="death-actions">
+          <button id="retry-button" class="primary-button" type="button"><span class="button-index">01</span><span class="button-label">从发电机房重试</span><span class="button-arrow">↗</span></button>
+          <button id="death-menu-button" class="text-button" type="button">返回标题</button>
+        </div>
+        <p id="death-stats" class="death-stats"></p>
+      </div>
+    </section>
+
+    <section id="ending-screen" class="screen">
+      <div class="ending-inner">
+        <p id="ending-kicker" class="eyebrow">TRANSMISSION ENDS</p>
+        <h2 id="ending-title">白噪</h2>
+        <div id="ending-copy"></div>
+        <div class="ending-actions">
+          <button id="ending-restart-button" class="primary-button" type="button"><span class="button-index">01</span><span class="button-label">再次接收</span><span class="button-arrow">↗</span></button>
+          <button id="ending-menu-button" class="text-button" type="button">返回标题</button>
+        </div>
+        <p id="ending-stats" class="ending-stats"></p>
+      </div>
+    </section>
+
+    <div id="fade-overlay"></div>
+    <div id="flash-overlay"></div>
+    <div id="glitch-overlay" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="whiteout"></div>
+  </div>
+
+  <noscript>本作需要启用 JavaScript 与 WebGL。</noscript>
+</body>
+</html>
